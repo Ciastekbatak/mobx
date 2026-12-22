@@ -1,5 +1,13 @@
 # eslint-plugin-mobx
 
+## 1.0.1
+
+### Patch Changes
+
+-   [`22a52452ee90f950e5df5d52fb93a08d7b7685ba`](https://github.com/mobxjs/mobx/commit/22a52452ee90f950e5df5d52fb93a08d7b7685ba) [#4805](https://github.com/mobxjs/mobx/pull/4805) Thanks [@sikhunit10](https://github.com/sikhunit10)! - `exhaustive-make-observable` skips members that have no name to annotate. Before, a class `static {}` block, a TypeScript index signature or a spread in `makeObservable({ ...base }, {})` was reported with the whole file as its name, and the autofix pasted the whole file into the annotations object. ES private members (`#field`, `#method()`) are skipped too: `makeObservable` can't annotate them, and the autofix inserted `#field: true`, which is a syntax error.
+
+-   [`378cd8e11cb6fe7f019019a8bac54f91957a30d6`](https://github.com/mobxjs/mobx/commit/378cd8e11cb6fe7f019019a8bac54f91957a30d6) [#4812](https://github.com/mobxjs/mobx/pull/4812) Thanks [@imharjot](https://github.com/imharjot)! - `exhaustive-make-observable` matches members and annotations by property name, so `count`, `"count"` and `["count"]` count as the same key. Before, a quoted or computed literal key on one side was reported as missing, and the autofix added a duplicate key to the annotations object.
+
 ## 1.0.0
 
 ### Major Changes
